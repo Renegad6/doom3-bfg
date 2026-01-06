@@ -1,0 +1,5 @@
+add_executable(amplitude amplitude.cpp)
+target_include_directories(amplitude PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+if(MSVC)
+  target_compile_definitions(amplitude PRIVATE _CRT_SECURE_NO_WARNINGS)
+endif()

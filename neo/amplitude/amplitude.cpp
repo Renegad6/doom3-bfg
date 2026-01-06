@@ -31,6 +31,7 @@ If you have questions concerning this license or the applicable additional terms
 #include <string.h>
 #include <math.h>
 #include <stdlib.h>
+#include <algorithm>
 
 static const int SAMPLE_RATE = 60;
 
@@ -237,8 +238,8 @@ bool Process( FILE * in, FILE * out ) {
 			for ( unsigned int i = 0; i < numSamples; i++ ) {
 				unsigned int index = i * SAMPLE_RATE / format.samplesPerSec;
 				float fdata = (float)sdata[i] / 32767.0f;
-				min[index] = __min( min[index], fdata );
-				max[index] = __max( max[index], fdata );
+				min[index] = std::min( min[index], fdata );
+				max[index] = std::max( max[index], fdata );
 			}
 		} else {
 			unsigned int j = 0;
@@ -246,8 +247,8 @@ bool Process( FILE * in, FILE * out ) {
 				unsigned int index = i * SAMPLE_RATE / format.samplesPerSec;
 				for ( unsigned int c = 0; c < format.numChannels; c++ ) {
 					float fdata = (float)sdata[j++] / 32767.0f;
-					min[index] = __min( min[index], fdata );
-					max[index] = __max( max[index], fdata );
+					min[index] = std::min( min[index], fdata );
+					max[index] = std::max( max[index], fdata );
 				}
 			}
 		}
@@ -257,8 +258,8 @@ bool Process( FILE * in, FILE * out ) {
 			for ( unsigned int i = 0; i < numSamples; i++ ) {
 				unsigned int index = i * SAMPLE_RATE / format.samplesPerSec;
 				float fdata = ( (float)bdata[i] - 128.0f ) / 127.0f;
-				min[index] = __min( min[index], fdata );
-				max[index] = __max( max[index], fdata );
+				min[index] = std::min( min[index], fdata );
+				max[index] = std::max( max[index], fdata );
 			}
 		} else {
 			unsigned int j = 0;
@@ -266,8 +267,8 @@ bool Process( FILE * in, FILE * out ) {
 				unsigned int index = i * SAMPLE_RATE / format.samplesPerSec;
 				for ( unsigned int c = 0; c < format.numChannels; c++ ) {
 					float fdata = ( (float)bdata[j++] - 128.0f ) / 127.0f;
-					min[index] = __min( min[index], fdata );
-					max[index] = __max( max[index], fdata );
+					min[index] = std::min( min[index], fdata );
+					max[index] = std::max( max[index], fdata );
 				}
 			}
 		}
@@ -305,26 +306,31 @@ int main(int argc, char * argv[]) {
 	printf( "Processing %s: ", inputFileName );
 
 	FILE * in = NULL;
-	if ( fopen_s( &in, inputFileName, "rb" ) != 0 ) {
+	in = fopen( inputFileName, "rb" );
+	if ( in == NULL ) {
 		printf( "Could not open input file\n" );
 		return E_OPEN_IN;
 	}
 	char outputFileName[1024] = {0};
-	if ( strcpy_s( outputFileName, inputFileName ) != 0 ) {
+	size_t inLen = strlen(inputFileName);
+	if ( inLen >= sizeof(outputFileName) ) {
 		printf( "Filename too long\n" );
 		return E_ARGS;
 	}
+	strcpy( outputFileName, inputFileName );
 	char * dot = strrchr( outputFileName, '.' );
-	if ( dot == NULL ) {
-		dot = outputFileName + strlen( outputFileName );
+	if ( dot != NULL ) {
+		*dot = '\0';
 	}
-	if ( strcpy_s( dot, sizeof( outputFileName ) - ( dot - outputFileName ), ".amp" ) != 0 ) {
+	if ( strlen(outputFileName) + 4 >= sizeof(outputFileName) ) {
 		printf( "Filename too long\n" );
 		return E_ARGS;
 	}
+	strcat( outputFileName, ".amp" );
 
 	FILE * out = NULL;
-	if ( fopen_s( &out, outputFileName, "wb" ) != 0 ) {
+	out = fopen( outputFileName, "wb" );
+	if ( out == NULL ) {
 		printf( "Could not open output file %s\n", outputFileName );
 		return E_OPEN_OUT;
 	}

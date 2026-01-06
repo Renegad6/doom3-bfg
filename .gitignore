@@ -1,0 +1,41 @@
+# Build directories
+/build/
+/build-*
+/build_win*/
+/build-win*/
+/build-win-cmake/
+
+# CMake files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# Compiled objects and libraries
+*.o
+*.obj
+*.a
+*.lib
+
+# Binaries
+*.exe
+*.dll
+*.so
+*.dylib
+*.pdb
+
+# Visual Studio files
+*.suo
+*.user
+*.vcxproj*
+*.sln
+
+# Misc
+*.log
+*.tmp
+*.pid
+*.swp
+
+# Node / Editor
+node_modules/
+.vscode/
