@@ -80,7 +80,8 @@ If you have questions concerning this license or the applicable additional terms
 const int MAX_EXPRESSION_OPS = 4096;
 const int MAX_EXPRESSION_REGISTERS = 4096;
 
-// renderer
+// renderer (only include when not building idlib alone)
+#ifndef IDLIB_CMAKE_BUILD
 #include "../renderer/OpenGL/qgl.h"
 #include "../renderer/Cinematic.h"
 #include "../renderer/Material.h"
@@ -90,6 +91,7 @@ const int MAX_EXPRESSION_REGISTERS = 4096;
 #include "../renderer/ModelManager.h"
 #include "../renderer/RenderSystem.h"
 #include "../renderer/RenderWorld.h"
+#endif
 
 // sound engine
 #include "../sound/sound.h"
