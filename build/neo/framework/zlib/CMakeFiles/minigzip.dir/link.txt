@@ -1,1 +1,0 @@
-/usr/bin/cc CMakeFiles/minigzip.dir/minigzip.c.o -o minigzip  libzlib_internal.a 

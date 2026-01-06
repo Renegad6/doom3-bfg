@@ -1,9 +1,0 @@
-/workspaces/doom3-bfg/build-win/CMakeFiles/edit_cache.dir
-/workspaces/doom3-bfg/build-win/CMakeFiles/rebuild_cache.dir
-/workspaces/doom3-bfg/build-win/neo/amplitude/CMakeFiles/amplitude.dir
-/workspaces/doom3-bfg/build-win/neo/amplitude/CMakeFiles/edit_cache.dir
-/workspaces/doom3-bfg/build-win/neo/amplitude/CMakeFiles/rebuild_cache.dir
-/workspaces/doom3-bfg/build-win/neo/framework/zlib/CMakeFiles/zlib_internal.dir
-/workspaces/doom3-bfg/build-win/neo/framework/zlib/CMakeFiles/minigzip.dir
-/workspaces/doom3-bfg/build-win/neo/framework/zlib/CMakeFiles/edit_cache.dir
-/workspaces/doom3-bfg/build-win/neo/framework/zlib/CMakeFiles/rebuild_cache.dir

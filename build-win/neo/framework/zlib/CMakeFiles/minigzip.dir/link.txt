@@ -1,3 +1,0 @@
-/usr/bin/cmake -E rm -f CMakeFiles/minigzip.dir/objects.a
-/usr/bin/x86_64-w64-mingw32-ar qc CMakeFiles/minigzip.dir/objects.a @CMakeFiles/minigzip.dir/objects1.rsp
-/usr/bin/x86_64-w64-mingw32-gcc -O2 -Wl,--whole-archive CMakeFiles/minigzip.dir/objects.a -Wl,--no-whole-archive -o minigzip.exe -Wl,--out-implib,libminigzip.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles/minigzip.dir/linkLibs.rsp
